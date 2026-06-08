@@ -1,0 +1,16 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart
+
+langchain
+langchain-qdrant
+langchain-openai
+langchain-community
+pypdf
+pymupdf
+docx2txt
+pandas
+
+
+
+

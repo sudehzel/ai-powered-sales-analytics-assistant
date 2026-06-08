@@ -1,0 +1,13 @@
+[project]
+name = "finish-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.0",
+    "langchain-qdrant>=1.1.0",
+    "python-multipart>=0.0.29",
+    "streamlit==1.39.0",
+    "uvicorn[standard]==0.32.0",
+]

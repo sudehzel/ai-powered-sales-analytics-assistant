@@ -1,0 +1,63 @@
+services:
+
+  db:
+    image: postgres:17
+    container_name: db
+    ports:
+      - 5432:5432
+    restart: always
+    # set shared memory limit when using docker compose
+    environment:
+      POSTGRES_PASSWORD: sude_ai_2026
+      POSTGRES_USER: sude
+      POSTGRES_DB: retail_ai_db
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - aillm_postgres_v:/var/lib/postgresql/data
+
+  vector_db:
+    image: qdrant/qdrant
+    container_name: vector_db
+    ports:
+      - 6333:6333
+      - 6334:6334    
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  api:
+    build:
+      context: api
+    container_name: api
+    restart: always
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+    ports:
+      - "8000:8000"
+    volumes:
+      - aillm_uploads_v:/app/uploads  
+    depends_on:
+      - db    
+
+
+  ui:
+    build:
+      context: ui
+    container_name: ui
+    restart: always
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api            
+      
+      
+volumes:
+  aillm_postgres_v:
+  qdrant_storage:
+  aillm_uploads_v:
+
